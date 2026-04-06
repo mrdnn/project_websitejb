@@ -1,0 +1,239 @@
+:root {
+  --dark: #0f0f0f;
+  --card: #1c1c1c;
+  --accent: #ffc107;
+}
+
+/* =====================
+   GLOBAL
+===================== */
+body {
+  background: var(--dark);
+  color: #fff;
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+
+  /* BACKGROUND */
+  background-image: url("foto/rapzz_id (3).png");
+  background-size: cover;
+  background-position: 50% 15%;
+  background-repeat: no-repeat;
+}
+
+/* OVERLAY */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(104, 40, 40, 0),
+    rgba(10, 8, 46, 0.6)
+  );
+  z-index: 1;
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* NEON TEXT */
+@keyframes neonPulse {
+  0% {
+    text-shadow:
+      0 0 5px #8800ff,
+      0 0 10px #0091ff,
+      0 0 20px #edfd11;
+  }
+  50% {
+    text-shadow:
+      0 0 10px #00ffff,
+      0 0 20px #00ffff,
+      0 0 40px #00ffff;
+  }
+  100% {
+    text-shadow:
+      0 0 5px #ff00ff,
+      0 0 10px #326ec9,
+      0 0 20px #e7eb0a;
+  }
+}
+
+.neon-animated {
+  font-size: 50px;
+  font-weight: 900;
+  color: #ffffff;
+  animation: neonPulse 2.5s infinite alternate;
+}
+
+/* =====================
+   CARD
+===================== */
+.card {
+  background: var(--card);
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(7, 90, 255, 0.4);
+}
+
+/* =====================
+   OVERLAY CARD
+===================== */
+.overlay-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.overlay-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 107, 255, 0.85),
+    rgba(0, 0, 0, 0.2)
+  );
+  box-shadow: inset 0 0 40px rgba(0, 145, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #fff;
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+.overlay-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* =====================
+   PRODUCT CARD
+===================== */
+.product .card {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  border: 1px solid rgba(7, 119, 255, 0.2);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.product .card img {
+  transition: transform .6s ease, filter .6s ease;
+}
+
+.product .card-body {
+  position: relative;
+  z-index: 2;
+}
+
+.product .card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 60px rgba(7, 69, 255, 0.3);
+}
+
+.product .card:hover img {
+  transform: scale(1.12);
+  filter: brightness(0.85);
+}
+
+.product .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(7, 123, 255, 0.25),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.product .card:hover::after {
+  opacity: 1;
+}
+
+/* =====================
+   CONTACT CARD
+===================== */
+.contact-card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(7, 152, 255, 0.25);
+  border-radius: 16px;
+  padding: 30px 20px;
+  transition: all .4s ease;
+}
+
+.contact-card i {
+  font-size: 40px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.contact-card h5 {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.contact-card p {
+  color: #ddd;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(7, 147, 255, 0.3);
+}
+
+/* =====================
+   FORM
+===================== */
+#testimonialForm input,
+#testimonialForm textarea,
+#testimonialForm select {
+  background: #111;
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+#testimonialForm input:focus,
+#testimonialForm textarea:focus {
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+  border-color: var(--accent);
+}
+
+/* =====================
+   IMAGE
+===================== */
+.card-img-top {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}

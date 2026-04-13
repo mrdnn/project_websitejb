@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>🎮 GameAccount Market</title>
+  <title>🎮 RappzStore JB</title>
 
   <!-- Bootstrap -->
   <link
@@ -22,10 +22,12 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top shadow-sm">
     <div class="container">
-      <a class="navbar-brand text-warning fw-bold" href="#">🎮 GameMarket</a>
+      <a class="navbar-brand text-warning fw-bold" href="#">
+        🎮 RAPPZZSTORE
+      </a>
 
       <button
         class="navbar-toggler"
@@ -40,22 +42,45 @@
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMenu">
-        <ul class="navbar-nav ms-auto text-center">
+        <ul class="navbar-nav ms-auto text-center align-items-lg-center gap-lg-2">
           <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#PRODUK">Akun Game</a></li>
           <li class="nav-item"><a class="nav-link" href="#deskripsi">Aturan</a></li>
-          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
-          <li class="nav-item"><a class="nav-link" href="#Pembelian">Pembelian</a></li>
           <li class="nav-item"><a class="nav-link" href="#TESTIMONI">Testimoni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#payment">Payment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+          <!-- BENDERA INDONESIA -->
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <span class="badge indonesia-badge px-3 py-2 d-inline-flex align-items-center gap-2">
+              <span class="flag-id"></span>
+              ID
+            </span>
+          </li>
+
+          <!-- KERANJANG -->
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <button
+              class="btn btn-warning position-relative fw-bold"
+              data-bs-toggle="modal"
+              data-bs-target="#cartModal"
+            >
+              <i class="bi bi-cart-fill"></i> Keranjang
+              <span
+                id="cartCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              >
+                0
+              </span>
+            </button>
+          </li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- ================= HERO ================= -->
   <section class="hero text-center">
     <div class="hero-overlay"></div>
-
     <div class="container hero-content">
       <h1 class="neon-animated">Marketplace Akun Game Online</h1>
       <p>🔒 100% Aman | ⚡ Proses Cepat | 🎯 Akun Berkualitas</p>
@@ -63,501 +88,714 @@
     </div>
   </section>
 
-  <!-- MARKET -->
-  <section id="market" class="container py-4">
-    
+  <!-- ================= MARKET ================= -->
+  <section id="market" class="container py-5">
+
     <!-- SEARCH & FILTER -->
-    <div class="row mb-4">
-      <div class="col-md-8 mb-3 mb-md-0">
+<div class="search-area mb-4 p-3 rounded-4">
+  <div class="row g-2 align-items-center">
+
+    <!-- SEARCH -->
+    <div class="col-md-8">
+      <div class="input-group">
+        <span class="input-group-text bg-dark text-warning border-warning">
+          <i class="bi bi-search"></i>
+        </span>
         <input
+        
           type="text"
           id="searchInput"
-          class="form-control"
-          placeholder="Cari akun game..."
+          class="form-control bg-dark text-white border-warning"
+          placeholder="Cari akun game... contoh: Free Fire, ML, PUBG"
         />
       </div>
+    </div>
 
-      <div class="col-md-4">
-        <select id="gameFilter" class="form-select">
+    <!-- FILTER -->
+    <div class="col-md-4">
+      <div class="input-group">
+        <span class="input-group-text bg-dark text-warning border-warning">
+          <i class="bi bi-funnel-fill"></i>
+        </span>
+        <select
+          id="gameFilter"
+          class="form-select bg-dark text-white border-warning"
+        >
           <option value="all">Semua Game</option>
           <option value="ml">Mobile Legends</option>
           <option value="pubg">PUBG</option>
           <option value="ff">Free Fire</option>
           <option value="roblox">Roblox</option>
           <option value="coc">Clash of Clans</option>
-          <option value="fifa">FIFA Football</option>
+          <option value="fifa">FIFA Mobile</option>
         </select>
       </div>
     </div>
 
+  </div>
+</div>
+
     <!-- PRODUK -->
     <section id="PRODUK">
-      <div class="row g-4">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
         <!-- FREE FIRE -->
-        <div class="col-md-4 product" data-game="ff">
-          <div class="card h-100">
-            <img src="foto/ff.jpeg" class="card-img-top" alt="Akun Free Fire" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-danger">Stok 1</span>
-                <span class="badge bg-secondary">Ready</span>
-              </div>
-              <h5 class="text-warning fw-bold">Free Fire</h5>
-              <p class="text-warning fw-bold">Rp 2.700.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalFF"
-              >
-                Detail
-              </button>
-            </div>
-          </div>
-        </div>
+<div class="col product" data-game="ff">
+  <div class="card h-100 product-card">
+    <img src="foto/ff.jpeg" class="card-img-top" alt="Akun Free Fire" />
 
-        <!-- MOBILE LEGENDS -->
-        <div class="col-md-4 product" data-game="ml">
-          <div class="card h-100">
-            <img src="foto/ml.jpeg" class="card-img-top" alt="Akun Mobile Legends" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-danger">Stok 2</span>
-                <span class="badge bg-secondary">Ready</span>
-              </div>
-              <h5 class="text-warning fw-bold">Mobile Legends</h5>
-              <p class="text-warning fw-bold">Rp 600.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalML"
-              >
-                Detail
-              </button>
-            </div>
-          </div>
-        </div>
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-danger">Item 1</span>
+        <span class="badge bg-success">Ready</span>
+      </div>
 
+      <!-- GANTI TEXT JADI LOGO -->
+      <img src="foto/fflogo.png" alt="Free Fire" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 2.700.000</p>
+
+      <div class="d-flex gap-2 flex-wrap">
+        <button
+          class="btn btn-outline-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#modalFF"
+        >
+          Detail
+        </button>
+
+        <button
+          class="btn btn-warning fw-bold add-to-cart"
+          data-name="Free Fire"
+          data-price="2700000"
+        >
+          <i class="bi bi-cart-plus-fill"></i> + Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MOBILE LEGENDS -->
+      <div class="col product" data-game="ml">
+  <div class="card h-100 product-card">
+    <img src="foto/ml.jpeg" class="card-img-top" alt="Akun Mobile Legends" />
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-danger">Item 2</span>
+        <span class="badge bg-success">Ready</span>
+      </div>
+<img src="foto/mllogo.png" alt="Mobile Legends" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 600.000</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalML">
+          Detail
+        </button>
+        <button class="btn btn-warning fw-bold add-to-cart" data-name="Mobile Legends" data-price="600000">
+          <i class="bi bi-cart-plus-fill"></i> + Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
         <!-- PUBG -->
-        <div class="col-md-4 product" data-game="pubg">
-          <div class="card h-100">
-            <img src="foto/pubg.jpeg" class="card-img-top" alt="Akun PUBG Mobile" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-secondary">Sold Out</span>
-              </div>
-              <h5 class="text-warning fw-bold">PUBG Mobile</h5>
-              <p class="text-warning fw-bold">Rp 760.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalPUBG"
-              >
-                Detail
-              </button>
-            </div>
-          </div>
-        </div>
+      <div class="col product" data-game="pubg">
+  <div class="card h-100 product-card">
+    <img src="foto/pubg.jpeg" class="card-img-top" alt="Akun PUBG Mobile" />
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-secondary">Sold Out</span>
+      </div>
+
+     <img src="foto/pubglogo.png" alt="PUBG Mobile" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 3.000.000</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-secondary" disabled>Detail</button>
+        <button class="btn btn-secondary fw-bold" disabled>
+          <i class="bi bi-cart-x-fill"></i> Sold Out
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
         <!-- ROBLOX -->
-        <div class="col-md-4 product" data-game="roblox">
-          <div class="card h-100">
-            <img src="foto/roblox.jpeg" class="card-img-top" alt="Akun Roblox" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-danger">Stok 3</span>
-                <span class="badge bg-secondary">Ready</span>
-              </div>
-              <h5 class="text-warning fw-bold">Roblox</h5>
-              <p class="text-warning fw-bold">Rp 150.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalRoblox"
-              >
-                Detail
-              </button>
-            </div>
-          </div>
-        </div>
+        <div class="col product" data-game="roblox">
+  <div class="card h-100 product-card">
+    <img src="foto/roblox.jpeg" class="card-img-top" alt="Akun Roblox" />
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-danger">Item 3</span>
+        <span class="badge bg-success">Ready</span>
+      </div>
 
+     <img src="foto/robloxlogo.png" alt="Roblox" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 150.000</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalRoblox">
+          Detail
+        </button>
+        <button class="btn btn-warning fw-bold add-to-cart" data-name="Roblox" data-price="150000">
+          <i class="bi bi-cart-plus-fill"></i> + Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
         <!-- COC -->
-        <div class="col-md-4 product" data-game="coc">
-          <div class="card h-100">
-            <img src="foto/coc.jpeg" class="card-img-top" alt="Akun Clash of Clans" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-secondary">Sold Out</span>
-              </div>
-              <h5 class="text-warning fw-bold">Clash Of Clans</h5>
-              <p class="text-warning fw-bold">Rp 100.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalCOC"
-              >
-                Detail
-              </button>
-            </div>
-          </div>
-        </div>
+        <div class="col product" data-game="coc">
+  <div class="card h-100 product-card">
+    <img src="foto/coc.jpeg" class="card-img-top" alt="Akun Clash of Clans" />
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-secondary">Sold Out</span>
+      </div>
+
+      <img src="foto/coclogo.png" alt="Clash of Clans" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 100.000</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-secondary" disabled>Detail</button>
+        <button class="btn btn-secondary fw-bold" disabled>
+          <i class="bi bi-cart-x-fill"></i> Sold Out
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
         <!-- FIFA -->
-        <div class="col-md-4 product" data-game="fifa">
-          <div class="card h-100">
-            <img src="foto/fifa.jpeg" class="card-img-top" alt="Akun FIFA Football" />
-            <div class="card-body">
-              <div class="mb-2">
-                <span class="badge bg-danger">Stok 4</span>
-                <span class="badge bg-secondary">Sold Out</span>
-              </div>
-              <h5 class="text-warning fw-bold">FIFA Football</h5>
-              <p class="text-warning fw-bold">Rp 500.000</p>
-              <button
-                class="btn btn-outline-primary w-100"
-                data-bs-toggle="modal"
-                data-bs-target="#modalFifa"
+        <div class="col product" data-game="fifa">
+  <div class="card h-100 product-card">
+    <img src="foto/fifa.jpeg" class="card-img-top" alt="Akun FIFA Mobile" />
+    <div class="card-body">
+      <div class="mb-2">
+        <span class="badge bg-secondary">Sold Out</span>
+      </div>
+
+      <img src="foto/fifalogo.png" alt="FIFA Mobile" class="game-logo">
+
+      <p class="text-warning fw-bold">Rp 500.000</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-secondary" disabled>Detail</button>
+        <button class="btn btn-secondary fw-bold" disabled>
+          <i class="bi bi-cart-x-fill"></i> Sold Out
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+      </div> <!-- Tutup row produk -->
+    </section> <!-- Tutup section PRODUK -->
+    <!-- ATURAN PEMBELIAN -->
+ <section id="deskripsi" class="container mt-5">
+  <h2 class="text-warning text-center mb-4">📜 Aturan Pembelian</h2>
+
+  <ul class="list-group list-group-flush">
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      ✅ Akun 100% original sesuai deskripsi
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      🔍 Wajib cek detail sebelum membeli
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      ❌ Tidak menerima refund setelah akun diterima
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      🛡️ Garansi sesuai keterangan produk
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      ⚡ Pengiriman akun via WhatsApp / Email
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      🔐 Segera amankan akun setelah diterima
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      ⚠️ Tidak bertanggung jawab atas banned
+    </li>
+
+    <li class="list-group-item bg-dark text-white border-warning">
+      ✔️ Membeli = setuju semua aturan
+    </li>
+
+  </ul>
+</section>
+
+
+  
+  <!-- PAYMENT -->
+<section id="payment" class="container py-5">
+  <h3 class="text-warning text-center mb-4">💳 Metode Pembayaran</h3>
+  <p class="text-center text-light mb-4">
+    Pilih metode pembayaran favorit kamu
+  </p>
+
+  <div class="row g-4 justify-content-center">
+
+    <div class="row g-3">
+
+  <!-- DANA -->
+  <div class="col-md-3 col-6">
+    <div class="card bg-dark text-white text-center p-3 rounded-4">
+      <img src="foto/dana.jpeg" alt="DANA" width="40" class="mx-auto mb-2 rounded">
+      <h6 class="fw-bold mb-1">DANA</h6>
+      <button class="btn btn-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modalDana">
+        Bayar
+      </button>
+    </div>
+  </div>
+
+  <!-- OVO -->
+  <div class="col-md-3 col-6">
+    <div class="card bg-dark text-white text-center p-3 rounded-4">
+      <img src="foto/ovo.jpeg" alt="OVO" width="40" class="mx-auto mb-2 rounded">
+      <h6 class="fw-bold mb-1">OVO</h6>
+      <button class="btn btn-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modalOVO">
+        Bayar
+      </button>
+    </div>
+  </div>
+
+  <!-- GOPAY -->
+  <div class="col-md-3 col-6">
+    <div class="card bg-dark text-white text-center p-3 rounded-4">
+      <img src="foto/gopay.jpeg" alt="GoPay" width="40" class="mx-auto mb-2 rounded">
+      <h6 class="fw-bold mb-1">GoPay</h6>
+      <button class="btn btn-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modalGopay">
+        Bayar
+      </button>
+    </div>
+  </div>
+
+  <!-- QRIS -->
+  <div class="col-md-3 col-6">
+    <div class="card bg-dark text-white text-center p-3 rounded-4">
+      <img src="foto/qris.jpg" alt="QRIS" width="40" class="mx-auto mb-2 rounded">
+      <h6 class="fw-bold mb-1">QRIS</h6>
+      <button class="btn btn-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#modalQRIS">
+        Bayar
+      </button>
+    </div>
+  </div>
+
+</div>
+  <!-- ================= TESTIMONI ================= -->
+  <section id="TESTIMONI" class="container py-5">
+    <h3 class="text-warning text-center mb-4">📢 Testimoni Pelanggan</h3>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="channel-card d-flex flex-column flex-md-row align-items-center p-4">
+
+          <div class="channel-logo mb-4 mb-md-0 me-md-4">
+            <img src="foto/testimoni.jpeg" alt="Logo Saluran WhatsApp" class="img-fluid" />
+          </div>
+
+          <div class="channel-content text-center text-md-start flex-grow-1">
+            <span class="badge bg-success mb-2">Saluran Resmi</span>
+            <h4 class="text-warning fw-bold mb-2">RappzStore Testimoni</h4>
+            <p class="mb-2 text-light">
+              Lihat bukti transaksi, review pembeli, dan testimoni asli pelanggan langsung dari saluran WhatsApp kami.
+            </p>
+            <small class="text-light d-block mb-3">Trusted Seller • Update Testimoni • Bukti Real</small>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+              <a
+                href="https://whatsapp.com/channel/0029Vb7wp2U59PwSzrRXky3j"
+                target="_blank"
+                class="btn btn-warning fw-bold"
               >
-                Detail
-              </button>
+                <i class="bi bi-whatsapp"></i> Lihat Saluran
+              </a>
+
+              <a
+                href="https://wa.me/6285641227169"
+                target="_blank"
+                class="btn btn-outline-light fw-bold"
+              >
+                <i class="bi bi-chat-dots-fill"></i> Chat Admin
+              </a>
             </div>
           </div>
-        </div>
 
-      </div>
-    </section>
-  </section>
-
-  <!-- DESKRIPSI -->
-  <section id="deskripsi" class="container mt-5">
-    <h2 class="text-warning text-center">📜 Aturan & Ketentuan Pembelian Akun</h2>
-    <ul class="mt-3">
-      <li>
-        <strong>Akun Original</strong><br />
-        Semua akun yang dijual adalah akun asli dan sesuai dengan deskripsi (level, item, rank, dll).
-      </li>
-      <li>
-        <strong>Periksa Deskripsi</strong><br />
-        Pembeli wajib membaca detail akun sebelum membeli. Kesalahan pembelian menjadi tanggung jawab pembeli.
-      </li>
-      <li>
-        <strong>Tidak Ada Refund</strong><br />
-        Setelah akun dikirim dan diterima, tidak dapat dilakukan refund atau penukaran kecuali kesalahan dari penjual.
-      </li>
-      <li>
-        <strong>Garansi Akun</strong><br />
-        Setiap akun memiliki garansi terbatas sesuai keterangan produk.
-      </li>
-      <li>
-        <strong>Pengiriman Akun</strong><br />
-        Data akun dikirim melalui Email atau WhatsApp setelah pembayaran terkonfirmasi.
-      </li>
-      <li>
-        <strong>Tanggung Jawab Pembeli</strong><br />
-        Setelah akun diterima, pembeli wajib mengganti password, mengamankan email, dan menjaga kerahasiaan akun.
-      </li>
-      <li>
-        <strong>Larangan Penyalahgunaan</strong><br />
-        Kami tidak bertanggung jawab atas akun yang terkena banned akibat pelanggaran aturan game.
-      </li>
-      <li>
-        <strong>Persetujuan Aturan</strong><br />
-        Dengan melakukan pembelian, pembeli dianggap telah menyetujui seluruh aturan yang berlaku.
-      </li>
-    </ul>
-  </section>
-
-  <!-- PEMBELIAN -->
-  <section id="Pembelian" class="container py-5">
-    <h3 class="text-warning text-center">Cara Pembelian</h3>
-    <ol class="mt-3">
-      <li>Pilih akun</li>
-      <li>Klik detail & beli</li>
-      <li>Chat WhatsApp</li>
-      <li>Transfer</li>
-      <li>Akun dikirim</li>
-    </ol>
-  </section>
-
-  <!-- TESTIMONI -->
-  <section id="TESTIMONI" class="py-5">
-    <div class="container">
-      <h3 class="text-warning text-center mb-4">Testimoni Pembeli</h3>
-
-      <!-- LIST TESTIMONI -->
-      <div id="testimonialList" class="row g-3 justify-content-center">
-        <div class="col-md-5">
-          <div class="card bg-primary text-white p-3 h-100">
-            ⭐⭐⭐⭐⭐
-            <p>"Akun aman, seller fast respon!"</p>
-            <small>- nobeltzy</small>
-          </div>
-        </div>
-
-        <div class="col-md-5">
-          <div class="card bg-primary text-white p-3 h-100">
-            ⭐⭐⭐⭐⭐
-            <p>"Admin ramah dan amanah"</p>
-            <small>- sirpaiii_</small>
-          </div>
-        </div>
-
-        <div class="col-md-5">
-          <div class="card bg-primary text-white p-3 h-100">
-            ⭐⭐⭐⭐⭐
-            <p>"Admin jos jis"</p>
-            <small>- zimam_</small>
-          </div>
-        </div>
-
-        <div class="col-md-5">
-          <div class="card bg-primary text-white p-3 h-100">
-            ⭐⭐⭐⭐⭐
-            <p>"akun sesuai rek"</p>
-            <small>- amin_</small>
-          </div>
-        </div>
-
-        <div class="col-md-5">
-          <div class="card bg-primary text-white p-3 h-100">
-            ⭐⭐⭐⭐⭐
-            <p>"akun ganteng"</p>
-            <small>- rafirajinsolat_</small>
-          </div>
         </div>
       </div>
-
-      <!-- FORM TESTIMONI -->
-      <div class="py-3">
-        <input type="text" id="nama" class="form-control" placeholder="Nama kamu..." required />
-      </div>
-
-      <form id="testimonialForm">
-        <div class="mb-3">
-          <textarea
-            id="komen"
-            class="form-control"
-            rows="3"
-            placeholder="Komentar kamu..."
-            required
-          ></textarea>
-        </div>
-
-        <div class="mb-3 text-center">
-          <label class="mb-2">Rating</label><br />
-          <select id="rating" class="form-select w-50 mx-auto">
-            <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
-            <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
-            <option value="⭐⭐⭐">⭐⭐⭐</option>
-            <option value="⭐⭐">⭐⭐</option>
-            <option value="⭐">⭐</option>
-          </select>
-        </div>
-
-        <div class="text-center">
-          <button type="submit" class="btn btn-primary">Kirim Testimoni</button>
-        </div>
-      </form>
     </div>
   </section>
 
-  <!-- MODAL FREE FIRE -->
+  <!-- ================= KONTAK ================= -->
+<section id="kontak" class="text-center py-5">
+  <h3 class="text-warning mb-3">📞 Akses kami</h3>
+  <p class="text-light mb-4">Fast respon & siap bantu 24 jam 🚀</p>
+
+  <div class="d-flex justify-content-center gap-4 flex-wrap">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/6285641227169"
+       target="_blank"
+       class="kontak-link">
+      <i class="bi bi-whatsapp"></i>
+      WhatsApp
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://tiktok.com/@usernamekamu"
+       target="_blank"
+       class="kontak-link">
+      <i class="bi bi-tiktok"></i>
+      TikTok
+    </a>
+
+  </div>
+</section>
+
+  
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-copyright text-center py-4">
+    <div class="container">
+      <div class="footer-line mb-3"></div>
+      <h5 class="text-warning fw-bold mb-2">🎮 RappzStore</h5>
+      <p class="mb-2 footer-text">
+        Marketplace akun game online terpercaya • Aman • Cepat • Berkualitas
+      </p>
+      <small class="footer-copy d-block">
+        © 2026 <strong>RappzStore</strong>. All Rights Reserved.
+      </small>
+      <small class="footer-copy d-block mt-1">
+        Designed with <i class="bi bi-controller"></i> for Gamers Indonesia 🇮🇩
+      </small>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL FREE FIRE ================= -->
   <div class="modal fade" id="modalFF" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Akun Free Fire</h5>
+      <div class="modal-content custom-modal text-white border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-warning fw-bold">
+            <i class="bi bi-controller"></i> Detail Akun Free Fire
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+
         <div class="modal-body">
-          <ul>
-            <li>SG Reaper & OPM</li>
-            <li>Vault Jibun 800+</li>
-            <li>Login Google</li>
-            <li>Binkos</li>
+          <div class="text-center mb-3">
+            <img src="foto/ff.jpeg" alt="Akun Free Fire" class="img-fluid rounded-4 shadow-sm modal-img">
+          </div>
+
+          <div class="mb-3 text-center">
+            <span class="badge bg-success px-3 py-2">Ready</span>
+            <span class="badge bg-warning text-dark px-3 py-2">Rp 2.700.000</span>
+          </div>
+
+          <ul class="list-group list-group-flush custom-list">
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-fire text-danger me-2"></i> SG Reaper & OPM</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-box-seam text-warning me-2"></i> Vault Jibun 800+</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-google text-info me-2"></i> Login Google</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-shield-check text-success me-2"></i> Binkos / Aman</li>
           </ul>
         </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
+
+        <div class="modal-footer border-0 justify-content-center">
+          <a href="https://wa.me/6285641227169?text=Halo kak, saya tertarik dengan akun Free Fire"
+             target="_blank"
+             class="btn btn-warning fw-bold px-4">
+            <i class="bi bi-whatsapp"></i> Beli Sekarang
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL MOBILE LEGENDS -->
+  <!-- ================= MODAL MOBILE LEGENDS ================= -->
   <div class="modal fade" id="modalML" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Akun Mobile Legends</h5>
+      <div class="modal-content custom-modal text-white border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-warning fw-bold">
+            <i class="bi bi-controller"></i> Detail Akun Mobile Legends
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+
         <div class="modal-body">
-          <ul>
-            <li>X Glory 400+</li>
-            <li>Skin 330</li>
-            <li>Monsep all kos</li>
-            <li>Tas Tas on</li>
+          <div class="text-center mb-3">
+            <img src="foto/ml.jpeg" alt="Akun Mobile Legends" class="img-fluid rounded-4 shadow-sm modal-img">
+          </div>
+
+          <div class="mb-3 text-center">
+            <span class="badge bg-success px-3 py-2">Ready</span>
+            <span class="badge bg-warning text-dark px-3 py-2">Rp 600.000</span>
+          </div>
+
+          <ul class="list-group list-group-flush custom-list">
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-star-fill text-warning me-2"></i> Rank X Glory 400+</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-gem text-info me-2"></i> Skin 330</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-shield-check text-success me-2"></i> Monsep all kos</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-bag-check-fill text-primary me-2"></i> Tas Tas ON</li>
           </ul>
         </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
+
+        <div class="modal-footer border-0 justify-content-center">
+          <a href="https://wa.me/6285641227169?text=Halo kak, saya tertarik dengan akun Mobile Legends"
+             target="_blank"
+             class="btn btn-warning fw-bold px-4">
+            <i class="bi bi-whatsapp"></i> Beli Sekarang
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL PUBG -->
-  <div class="modal fade" id="modalPUBG" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Akun PUBG Mobile</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <ul>
-            <li>vault banyak</li>
-            <li>Skin Banyak</li>
-            <li>log vk</li>
-          </ul>
-        </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ROBLOX -->
+  <!-- ================= MODAL ROBLOX ================= -->
   <div class="modal fade" id="modalRoblox" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Akun Roblox</h5>
+      <div class="modal-content custom-modal text-white border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-warning fw-bold">
+            <i class="bi bi-controller"></i> Detail Akun Roblox
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+
         <div class="modal-body">
-          <ul>
-            <li>unlock al fitur</li>
-            <li>Skin Banyak</li>
-            <li>log Google</li>
+          <div class="text-center mb-3">
+            <img src="foto/roblox.jpeg" alt="Akun Roblox" class="img-fluid rounded-4 shadow-sm modal-img">
+          </div>
+
+          <div class="mb-3 text-center">
+            <span class="badge bg-success px-3 py-2">Ready</span>
+            <span class="badge bg-warning text-dark px-3 py-2">Rp 150.000</span>
+          </div>
+
+          <ul class="list-group list-group-flush custom-list">
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-unlock-fill text-warning me-2"></i> Unlock all fitur</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-gem text-info me-2"></i> Skin banyak</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-google text-success me-2"></i> Login Google</li>
+            <li class="list-group-item bg-transparent text-white"><i class="bi bi-shield-lock-fill text-primary me-2"></i> Aman & siap pakai</li>
           </ul>
         </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
+
+        <div class="modal-footer border-0 justify-content-center">
+          <a href="https://wa.me/6285641227169?text=Halo kak, saya tertarik dengan akun Roblox"
+             target="_blank"
+             class="btn btn-warning fw-bold px-4">
+            <i class="bi bi-whatsapp"></i> Beli Sekarang
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL COC -->
-  <div class="modal fade" id="modalCOC" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
+<!-- MODAL DANA -->
+<div class="modal fade" id="modalDana" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal text-white border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning fw-bold">
+          <i class="bi bi-wallet2"></i> Pembayaran DANA
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <div class="payment-logo dana-logo mb-3">DANA</div>
+
+        <p class="text-light mb-2">Nomor tujuan:</p>
+        <h4 class="text-warning fw-bold">085641227169</h4>
+        <small class="text-light d-block mb-4">a.n. RappzStore</small>
+
+        <div class="d-grid gap-2">
+          <a href="dana://"
+             class="btn btn-info fw-bold text-white">
+            <i class="bi bi-phone"></i> Buka Aplikasi DANA
+          </a>
+
+          <button class="btn btn-outline-warning fw-bold" onclick="copyText('085641227169')">
+            <i class="bi bi-copy"></i> Salin Nomor
+          </button>
+        </div>
+
+        <small class="d-block mt-3 text-secondary">
+          Jika aplikasi tidak terbuka, salin nomor lalu transfer manual lewat DANA.
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL OVO -->
+<div class="modal fade" id="modalOVO" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal text-white border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning fw-bold">
+          <i class="bi bi-credit-card-2-front-fill"></i> Pembayaran OVO
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <div class="payment-logo ovo-logo mb-3">OVO</div>
+
+        <p class="text-light mb-2">Nomor tujuan:</p>
+        <h4 class="text-warning fw-bold">085641227169</h4>
+        <small class="text-light d-block mb-4">a.n. RappzStore</small>
+
+        <div class="d-grid gap-2">
+          <a href="ovo://"
+             class="btn btn-secondary fw-bold">
+            <i class="bi bi-phone"></i> Buka Aplikasi OVO
+          </a>
+
+          <button class="btn btn-outline-warning fw-bold" onclick="copyText('085641227169')">
+            <i class="bi bi-copy"></i> Salin Nomor
+          </button>
+        </div>
+
+        <small class="d-block mt-3 text-secondary">
+          Jika aplikasi tidak terbuka, salin nomor lalu transfer manual lewat OVO.
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL GOPAY -->
+<div class="modal fade" id="modalGopay" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal text-white border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning fw-bold">
+          <i class="bi bi-phone-fill"></i> Pembayaran GoPay
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <div class="payment-logo gopay-logo mb-3">GoPay</div>
+
+        <p class="text-light mb-2">Nomor tujuan:</p>
+        <h4 class="text-warning fw-bold">085641227169</h4>
+        <small class="text-light d-block mb-4">a.n. RappzStore</small>
+
+        <div class="d-grid gap-2">
+          <a href="gojek://"
+             class="btn btn-success fw-bold">
+            <i class="bi bi-phone"></i> Buka Aplikasi GoPay
+          </a>
+
+          <button class="btn btn-outline-warning fw-bold" onclick="copyText('085641227169')">
+            <i class="bi bi-copy"></i> Salin Nomor
+          </button>
+        </div>
+
+        <small class="d-block mt-3 text-secondary">
+          Jika aplikasi tidak terbuka, salin nomor lalu transfer manual lewat GoPay.
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MODAL QRIS -->
+<div class="modal fade" id="modalQRIS" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content custom-modal text-white border-0">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-warning fw-bold">
+          <i class="bi bi-qr-code-scan"></i> Pembayaran QRIS
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body text-center">
+        <div class="payment-logo qris-logo mb-3">QRIS</div>
+
+        <img src="foto/qris.jpg" alt="QRIS Payment" class="img-fluid rounded-4 shadow-sm qris-img mb-3">
+
+        <p class="text-light small mb-3">
+          Scan QR ini menggunakan aplikasi resmi:
+        </p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+          <span class="badge bg-info">DANA</span>
+          <span class="badge bg-secondary">OVO</span>
+          <span class="badge bg-success">GoPay</span>
+          <span class="badge bg-warning text-dark">ShopeePay</span>
+          <span class="badge bg-primary">Mobile Banking</span>
+        </div>
+
+        <p class="small text-light mb-0">
+          Setelah transfer, kirim bukti pembayaran ke WhatsApp admin.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ================= MODAL KERANJANG ================= -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-dark text-white border-warning">
         <div class="modal-header">
-          <h5 class="modal-title">Detail Akun Clash Of Clans</h5>
+          <h5 class="modal-title text-warning">
+            <i class="bi bi-cart-fill"></i> Keranjang Belanja
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+
         <div class="modal-body">
-          <ul>
-            <li>Rank 15th</li>
-            <li>unlock all skin</li>
-            <li>log fb</li>
-          </ul>
+          <div id="cartItems">
+            <p class="text-center text-light">Keranjang masih kosong.</p>
+          </div>
+
+          <hr class="border-warning" />
+
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Total:</h5>
+            <h4 class="text-warning fw-bold mb-0" id="cartTotal">Rp 0</h4>
+          </div>
         </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
+
+        <div class="modal-footer d-flex justify-content-between">
+          <button class="btn btn-outline-danger" id="clearCart">
+            <i class="bi bi-trash-fill"></i> Kosongkan
+          </button>
+
+          <a href="#" id="checkoutWA" target="_blank" class="btn btn-warning fw-bold">
+            <i class="bi bi-whatsapp"></i> Checkout via WhatsApp
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL FIFA -->
-  <div class="modal fade" id="modalFifa" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white">
-        <div class="modal-header">
-          <h5 class="modal-title">Detail Akun FIFA Football</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <ul>
-            <li>iconic banyak</li>
-            <li>all aman</li>
-            <li>log fb</li>
-          </ul>
-        </div>
-        <div class="modal-footer">
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary">
-            Beli Sekarang
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- KONTAK -->
-  <section id="kontak" class="container py-5">
-    <h3 class="text-warning mb-4 text-center">Kontak Kami</h3>
-
-    <div class="row g-4 justify-content-center">
-
-      <div class="col-md-4">
-        <div class="contact-card text-center">
-          <i class="bi bi-whatsapp"></i>
-          <h5>WhatsApp</h5>
-          <p>+6285641227169</p>
-          <a href="https://wa.me/6285641227169" target="_blank" class="btn btn-outline-primary btn-sm">
-            Chat Sekarang
-          </a>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="contact-card text-center">
-          <i class="bi bi-instagram"></i>
-          <h5>Instagram</h5>
-          <p>@rappzstore</p>
-          <a href="https://instagram.com/rappzstore" target="_blank" class="btn btn-outline-primary btn-sm">
-            Kunjungi
-          </a>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="contact-card text-center">
-          <i class="bi bi-envelope"></i>
-          <h5>Email</h5>
-          <p>support@rappzstore.com</p>
-          <a href="mailto:support@rappzstore.com" class="btn btn-outline-primary btn-sm">
-            Kirim Email
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- BOOTSTRAP JS -->
+  <!-- ================= BOOTSTRAP JS ================= -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- FILTER PRODUK -->
+  <!-- ================= SCRIPT FILTER + CART ================= -->
   <script>
     (function () {
       const filterSelect = document.getElementById("gameFilter");
       const searchInput = document.getElementById("searchInput");
       const products = document.querySelectorAll(".product");
+
+      const cartButtons = document.querySelectorAll(".add-to-cart");
+      const cartItemsContainer = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
+      const checkoutWA = document.getElementById("checkoutWA");
+      const clearCart = document.getElementById("clearCart");
+
+      let cart = [];
 
       function filterProduk() {
         const game = filterSelect.value;
@@ -574,10 +812,105 @@
         });
       }
 
+      function formatRupiah(angka) {
+        return "Rp " + angka.toLocaleString("id-ID");
+      }
+
+      function renderCart() {
+        cartCount.textContent = cart.length;
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `<p class="text-center text-light">Keranjang masih kosong.</p>`;
+          cartTotal.textContent = "Rp 0";
+          checkoutWA.href = "#";
+          return;
+        }
+
+        let total = 0;
+        let html = `
+          <div class="table-responsive">
+            <table class="table table-dark table-bordered align-middle text-center">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Harga</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        cart.forEach((item, index) => {
+          total += item.price;
+          html += `
+            <tr>
+              <td>${item.name}</td>
+              <td>${formatRupiah(item.price)}</td>
+              <td>
+                <button class="btn btn-sm btn-danger remove-item" data-index="${index}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        cartItemsContainer.innerHTML = html;
+        cartTotal.textContent = formatRupiah(total);
+
+        let message = "Halo kak, saya ingin checkout akun berikut:%0A%0A";
+        cart.forEach((item, i) => {
+          message += `${i + 1}. ${item.name} - ${formatRupiah(item.price)}%0A`;
+        });
+        message += `%0ATotal: ${formatRupiah(total)}%0A%0AMohon info ketersediaannya ya kak.`;
+
+        checkoutWA.href = `https://wa.me/6285641227169?text=${message}`;
+
+        document.querySelectorAll(".remove-item").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const index = this.dataset.index;
+            cart.splice(index, 1);
+            renderCart();
+          });
+        });
+      }
+
+      cartButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const name = this.dataset.name;
+          const price = parseInt(this.dataset.price);
+
+          cart.push({ name, price });
+          renderCart();
+
+          alert(name + " berhasil ditambahkan ke keranjang!");
+        });
+      });
+
+      clearCart.addEventListener("click", function () {
+        cart = [];
+        renderCart();
+      });
+
       filterSelect.addEventListener("change", filterProduk);
       searchInput.addEventListener("keyup", filterProduk);
+
+      renderCart();
     })();
   </script>
+  <script>
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert("Nomor pembayaran berhasil disalin: " + text);
+    });
+  }
+</script>
 
 </body>
 </html>

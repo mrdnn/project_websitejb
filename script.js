@@ -1,43 +1,133 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-(function () {
-  const filterSelect = document.querySelector('#gameFilter');
-  const items = document.querySelectorAll('.product');
+  const filterSelect = document.getElementById("gameFilter");
+  const searchInput = document.getElementById("searchInput");
+  const products = document.querySelectorAll(".product");
 
-  if (!filterSelect || items.length === 0) return;
+  const cartButtons = document.querySelectorAll(".add-to-cart");
+  const cartItemsContainer = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+  const checkoutWA = document.getElementById("checkoutWA");
+  const clearCart = document.getElementById("clearCart");
 
-  const applyFilter = (value) => {
-    items.forEach(item => {
-      const type = item.dataset.game;
+  let cart = [];
 
-      const show =
-        value === 'all' ||
-        value === type;
+  // ================= FILTER =================
+  function filterProduk() {
+    const game = filterSelect ? filterSelect.value.toLowerCase() : "all";
+    const keyword = searchInput ? searchInput.value.toLowerCase() : "";
 
-      item.style.display = show ? '' : 'none';
+    products.forEach((product) => {
+      const productGame = (product.dataset.game || "").toLowerCase();
+      const text = product.innerText.toLowerCase();
+
+      const cocokGame = game === "all" || game === productGame;
+      const cocokSearch = text.includes(keyword);
+
+      product.style.display = cocokGame && cocokSearch ? "" : "none";
     });
-  };
+  }
 
-  filterSelect.addEventListener('change', (e) => {
-    applyFilter(e.target.value);
+  // ================= FORMAT =================
+  function formatRupiah(angka) {
+    return "Rp " + angka.toLocaleString("id-ID");
+  }
+
+  // ================= CART =================
+  function renderCart() {
+    cartCount.textContent = cart.length;
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = `<p class="text-center text-light">Keranjang masih kosong.</p>`;
+      cartTotal.textContent = "Rp 0";
+      checkoutWA.href = "#";
+      return;
+    }
+
+    let total = 0;
+    let html = `
+      <div class="table-responsive">
+        <table class="table table-dark table-bordered text-center">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Harga</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      html += `
+        <tr>
+          <td>${item.name}</td>
+          <td>${formatRupiah(item.price)}</td>
+          <td>
+            <button class="btn btn-danger btn-sm remove-item" data-index="${index}">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+
+    html += `</tbody></table></div>`;
+
+    cartItemsContainer.innerHTML = html;
+    cartTotal.textContent = formatRupiah(total);
+
+    let message = "Halo kak, saya ingin checkout:%0A%0A";
+    cart.forEach((item, i) => {
+      message += `${i + 1}. ${item.name} - ${formatRupiah(item.price)}%0A`;
+    });
+
+    message += `%0ATotal: ${formatRupiah(total)}`;
+
+    checkoutWA.href = `https://wa.me/6285641227169?text=${message}`;
+
+    document.querySelectorAll(".remove-item").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        cart.splice(this.dataset.index, 1);
+        renderCart();
+      });
+    });
+  }
+
+  // ================= EVENT =================
+  cartButtons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const name = this.dataset.name;
+      const price = parseInt(this.dataset.price);
+
+      cart.push({ name, price });
+      renderCart();
+
+      alert(name + " ditambahkan ke keranjang!");
+    });
   });
-})();
-document.getElementById("testimonialForm").addEventListener("submit", function(e){
-  e.preventDefault();
 
-  let nama = document.getElementById("nama").value;
-  let komen = document.getElementById("komen").value;
-  let rating = document.getElementById("rating").value;
+  if (clearCart) {
+    clearCart.addEventListener("click", function () {
+      cart = [];
+      renderCart();
+    });
+  }
 
-  let card = `
-  <div class="col-md-5">
-    <div class="card bg-primary text-white p-3 h-100">
-      ${rating}
-      <p>"${komen}"</p>
-      <small>- ${nama}</small>
-    </div>
-  </div>`;
+  if (filterSelect) {
+    filterSelect.addEventListener("change", filterProduk);
+  }
 
-  document.getElementById("testimonialList").innerHTML += card;
+  if (searchInput) {
+    searchInput.addEventListener("input", filterProduk);
+  }
 
-  document.getElementById("testimonialForm").reset();
+  // jalan pertama
+  filterProduk();
+  renderCart();
+
 });
+</script>

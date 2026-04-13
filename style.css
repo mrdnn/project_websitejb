@@ -36,9 +36,10 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    135deg,
-    rgba(104, 40, 40, 0),
-    rgba(10, 8, 46, 0.6)
+    to top,
+    rgba(0, 0, 0, 0.993),   /* gelap di bawah */
+    rgba(253, 253, 255, 0),   /* makin tipis ke atas */
+    rgba(105, 64, 188, 0.498)      /* transparan di paling atas */
   );
   z-index: 1;
 }
@@ -236,4 +237,325 @@ body {
   width: 100%;
   height: 250px;
   object-fit: cover;
+}
+.channel-logo {
+  width: 100%;
+  max-width: 220px;
+  flex-shrink: 0;
+}
+
+.channel-logo img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #25d366;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.35);
+}
+/* =========================
+   KERANJANG
+========================= */
+#cartCount {
+  font-size: 12px;
+}
+
+.btn-warning {
+  border-radius: 12px;
+}
+
+.modal-content.border-warning {
+  border: 1px solid #ffc107 !important;
+  border-radius: 18px;
+}
+
+.table-dark td,
+.table-dark th {
+  vertical-align: middle;
+}
+body {
+  background-color: #000;
+  color: white;
+}
+
+/* CARD PRODUK */
+.product {
+  display: block;
+}
+
+.card {
+  background: #0b0b0b;
+  border: 1px solid #0d6efd;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;   /* PENTING */
+  box-shadow: 0 0 20px rgba(13, 110, 253, 0.25);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 280px;      /* boleh ubah 250-300 */
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.2rem;
+}
+
+.card h5,
+.card p {
+  margin-bottom: 14px;
+}
+
+/* BIAR TOMBOL RAPI */
+.card .btn {
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+/* KHUSUS AGAR CARD TIDAK MEMBESAR SENDIRI */
+.row > .col,
+.row > [class*="col-"] {
+  display: flex;
+}
+
+.row > .col .card,
+.row > [class*="col-"] .card {
+  width: 100%;
+}
+/* MODAL CUSTOM */
+.custom-modal {
+  background: linear-gradient(145deg, #111, #1a1a1a);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 193, 7, 0.15);
+  overflow: hidden;
+}
+
+/* GAMBAR DI MODAL */
+.modal-img {
+  max-height: 220px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+/* LIST MODAL */
+.custom-list .list-group-item {
+  border: none;
+  padding: 12px 10px;
+  font-size: 15px;
+}
+
+/* HEADER MODAL */
+.modal-header {
+  background: rgba(255, 193, 7, 0.05);
+}
+
+/* FOOTER MODAL */
+.modal-footer {
+  background: rgba(255, 255, 255, 0.02);
+}
+/* NAVBAR */
+.navbar {
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.15);
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* BADGE INDONESIA */
+.indonesia-badge {
+  background: linear-gradient(135deg, #dc3545, #ffffff);
+  color: #000;
+  font-weight: 700;
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* BADGE INDONESIA */
+.indonesia-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* BENDERA INDONESIA */
+.flag-id {
+  width: 22px;
+  height: 14px;
+  display: inline-block;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 4px rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: linear-gradient(
+    to bottom,
+    #e70011 0%,
+    #e70011 50%,
+    #ffffff 50%,
+    #ffffff 100%
+  );
+}
+/* FOOTER COPYRIGHT */
+.footer-copyright {
+  background: linear-gradient(to top, #050505, #0d0d0d);
+  border-top: 1px solid rgba(255, 193, 7, 0.15);
+  box-shadow: 0 -5px 20px rgba(255, 193, 7, 0.05);
+}
+
+.footer-line {
+  width: 120px;
+  height: 3px;
+  margin: 0 auto;
+  border-radius: 50px;
+  background: linear-gradient(to right, transparent, #ffc107, transparent);
+  box-shadow: 0 0 12px rgba(255, 193, 7, 0.5);
+}
+
+.footer-text {
+  color: #cfcfcf;
+  font-size: 0.95rem;
+}
+
+.footer-copy {
+  color: #8f8f8f;
+  font-size: 0.85rem;
+}
+
+.footer-copyright h5 {
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 193, 7, 0.3);
+}
+/* =========================
+   PAYMENT SECTION
+========================= */
+.payment-card {
+  background: linear-gradient(145deg, #111, #1b1b1b);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  transition: all 0.3s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 193, 7, 0.5);
+  box-shadow: 0 15px 35px rgba(255, 193, 7, 0.15);
+}
+
+.payment-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.payment-icon.dana {
+  background: linear-gradient(135deg, #00a8ff, #0077ff);
+}
+
+.payment-icon.ovo {
+  background: linear-gradient(135deg, #7f3dff, #5d2be0);
+}
+
+.payment-icon.gopay {
+  background: linear-gradient(135deg, #00c6a7, #00a38c);
+}
+
+.payment-icon.qris {
+  background: linear-gradient(135deg, #ff9800, #ffb300);
+}
+
+/* =========================
+   MODAL PAYMENT
+========================= */
+.payment-logo {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.dana-logo {
+  background: linear-gradient(135deg, #00a8ff, #0077ff);
+}
+
+.ovo-logo {
+  background: linear-gradient(135deg, #7f3dff, #5d2be0);
+}
+
+.gopay-logo {
+  background: linear-gradient(135deg, #00c6a7, #00a38c);
+}
+
+.qris-logo {
+  background: linear-gradient(135deg, #ff9800, #ffb300);
+}
+
+.qris-img {
+  max-width: 230px;
+  border: 3px solid rgba(255, 193, 7, 0.3);
+  padding: 8px;
+  background: #fff;
+}
+
+.copy-btn {
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 10px 20px;
+}
+/* LOGO GAME */
+.game-logo {
+  width: 120px;      /* ukuran sama semua */
+  height: 50px;      /* tinggi seragam */
+  object-fit: contain; /* biar logo nggak ketarik */
+  display: block;
+  margin: 0 auto 10px; /* rata tengah */
+}
+.kontak-link {
+  text-decoration: none;
+  color: white;
+  border: 2px solid #ffc107;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.kontak-link i {
+  margin-right: 6px;
+}
+
+.kontak-link:hover {
+  background: #ffc107;
+  color: black;
+  transform: scale(1.05);
 }
